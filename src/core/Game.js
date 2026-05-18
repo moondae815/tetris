@@ -37,7 +37,7 @@ export class Game {
         cancelAnimationFrame(this.animationId);
         this.animationId = null;
       }
-      console.log('Game Over');
+      alert('Game Over');
     }
   }
 
@@ -84,6 +84,35 @@ export class Game {
       this.lock();
     }
     this.dropCounter = 0;
+  }
+
+  moveLeft() {
+    this.piece.moveLeft();
+    if (!this.board.isValidMove(this.piece)) {
+      this.piece.moveRight();
+    }
+  }
+
+  moveRight() {
+    this.piece.moveRight();
+    if (!this.board.isValidMove(this.piece)) {
+      this.piece.moveLeft();
+    }
+  }
+
+  rotate() {
+    this.piece.rotate();
+    if (!this.board.isValidMove(this.piece)) {
+      this.piece.rotate(false);
+    }
+  }
+
+  hardDrop() {
+    while (this.board.isValidMove(this.piece)) {
+      this.piece.moveDown();
+    }
+    this.piece.y--;
+    this.lock();
   }
 
   lock() {

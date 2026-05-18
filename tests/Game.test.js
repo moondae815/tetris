@@ -29,6 +29,7 @@ describe('Game', () => {
     vi.stubGlobal('performance', { now: vi.fn(() => 1000) });
     vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
     vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    vi.stubGlobal('alert', vi.fn());
   });
 
   afterEach(() => {
@@ -103,5 +104,41 @@ describe('Game', () => {
     game.start();
     expect(game.isGameOver).toBe(true);
     expect(game.animationId).toBeNull();
+    expect(alert).toHaveBeenCalledWith('Game Over');
+  });
+
+  it('should move piece left when moveLeft() is called', () => {
+    game.spawn();
+    const initialX = game.piece.x;
+    game.moveLeft();
+    expect(game.piece.x).toBe(initialX - 1);
+  });
+
+  it('should move piece right when moveRight() is called', () => {
+    game.spawn();
+    const initialX = game.piece.x;
+    game.moveRight();
+    expect(game.piece.x).toBe(initialX + 1);
+  });
+
+  it('should rotate piece when rotate() is called', () => {
+    game.spawn();
+    // Ensure it's not an 'O' piece which doesn't rotate
+    while (game.piece.type === 'O') {
+      game.spawn();
+    }
+    const initialShape = JSON.stringify(game.piece.shape);
+    game.rotate();
+    expect(JSON.stringify(game.piece.shape)).not.toBe(initialShape);
+  });
+
+  it('should hard drop piece when hardDrop() is called', () => {
+    game.spawn();
+    const initialPiece = game.piece;
+    game.hardDrop();
+    // A new piece should be spawned
+    expect(game.piece).not.toBe(initialPiece);
+    // The board should contain the locked piece
+    expect(board.grid.some(row => row.some(cell => cell !== 0))).toBe(true);
   });
 });
