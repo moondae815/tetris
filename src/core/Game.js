@@ -12,6 +12,7 @@ export class Game {
     this.lastTime = 0;
     this.isPaused = false;
     this.isGameOver = false;
+    this.animationId = null;
   }
 
   spawn() {
@@ -32,18 +33,34 @@ export class Game {
 
     if (!this.board.isValidMove(this.piece)) {
       this.isGameOver = true;
+      if (this.animationId) {
+        cancelAnimationFrame(this.animationId);
+        this.animationId = null;
+      }
       console.log('Game Over');
     }
   }
 
   start() {
-    this.spawn();
+    if (this.animationId) return;
+
+    if (!this.piece) {
+      this.spawn();
+    }
+    
     this.lastTime = performance.now();
     this.update();
   }
 
-  update(time = 0) {
-    if (this.isPaused || this.isGameOver) return;
+  update(time = performance.now()) {
+    if (this.isGameOver) return;
+
+    this.animationId = requestAnimationFrame((t) => this.update(t));
+
+    if (this.isPaused) {
+      this.lastTime = time;
+      return;
+    }
 
     const deltaTime = time - this.lastTime;
     this.lastTime = time;
@@ -54,7 +71,10 @@ export class Game {
     }
 
     this.draw();
-    requestAnimationFrame((t) => this.update(t));
+  }
+
+  pause() {
+    this.isPaused = !this.isPaused;
   }
 
   drop() {
