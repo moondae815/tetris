@@ -59,3 +59,10 @@ export const KEY = {
   SPACE: ' ',
   ESC: 'Escape'
 };
+
+export const POINTS = {
+  SINGLE: 100,
+  DOUBLE: 300,
+  TRIPLE: 500,
+  TETRIS: 800
+};

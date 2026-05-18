@@ -1,8 +1,20 @@
-import { ROWS, COLS } from '../constants';
+import { ROWS, COLS, POINTS } from '../constants';
 
 export class Board {
   constructor() {
     this.grid = this.getEmptyGrid();
+  }
+
+  static getLineClearPoints(lines, level) {
+    const linePoints = [
+      0,
+      POINTS.SINGLE,
+      POINTS.DOUBLE,
+      POINTS.TRIPLE,
+      POINTS.TETRIS
+    ];
+
+    return (linePoints[lines] || 0) * (level + 1);
   }
 
   getEmptyGrid() {

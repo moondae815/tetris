@@ -91,4 +91,30 @@ describe('Board', () => {
       expect(board.grid[0].every(cell => cell === 0)).toBe(true);
     });
   });
+
+  describe('getLineClearPoints', () => {
+    it('should calculate points for 1 line', () => {
+      expect(Board.getLineClearPoints(1, 0)).toBe(100);
+      expect(Board.getLineClearPoints(1, 1)).toBe(100 * (1 + 1));
+    });
+
+    it('should calculate points for 2 lines', () => {
+      expect(Board.getLineClearPoints(2, 0)).toBe(300);
+      expect(Board.getLineClearPoints(2, 2)).toBe(300 * (2 + 1));
+    });
+
+    it('should calculate points for 3 lines', () => {
+      expect(Board.getLineClearPoints(3, 0)).toBe(500);
+      expect(Board.getLineClearPoints(3, 1)).toBe(500 * (1 + 1));
+    });
+
+    it('should calculate points for 4 lines (Tetris)', () => {
+      expect(Board.getLineClearPoints(4, 0)).toBe(800);
+      expect(Board.getLineClearPoints(4, 3)).toBe(800 * (3 + 1));
+    });
+
+    it('should return 0 for 0 lines', () => {
+      expect(Board.getLineClearPoints(0, 5)).toBe(0);
+    });
+  });
 });
