@@ -25,22 +25,27 @@ document.addEventListener('keydown', (event) => {
     return;
   }
 
-  if (game.isPaused) return;
+  if (game.isPaused || !game.piece) return;
 
   switch (event.code) {
     case 'ArrowLeft':
+      event.preventDefault();
       game.moveLeft();
       break;
     case 'ArrowRight':
+      event.preventDefault();
       game.moveRight();
       break;
     case 'ArrowDown':
+      event.preventDefault();
       game.drop();
       break;
     case 'ArrowUp':
+      event.preventDefault();
       game.rotate();
       break;
     case 'Space':
+      event.preventDefault();
       game.hardDrop();
       break;
   }

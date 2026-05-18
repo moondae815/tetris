@@ -141,4 +141,11 @@ describe('Game', () => {
     // The board should contain the locked piece
     expect(board.grid.some(row => row.some(cell => cell !== 0))).toBe(true);
   });
+
+  it('should reset dropCounter when hardDrop() is called', () => {
+    game.spawn();
+    game.dropCounter = 100;
+    game.hardDrop();
+    expect(game.dropCounter).toBe(0);
+  });
 });

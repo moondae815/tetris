@@ -113,6 +113,7 @@ export class Game {
     }
     this.piece.y--;
     this.lock();
+    this.dropCounter = 0;
   }
 
   lock() {
