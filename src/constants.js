@@ -66,3 +66,5 @@ export const POINTS = {
   TRIPLE: 500,
   TETRIS: 800
 };
+
+export const INITIAL_SPEED = 1000;
