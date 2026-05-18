@@ -1,4 +1,4 @@
-import { ROWS, COLS, POINTS } from '../constants';
+import { ROWS, COLS, POINTS } from '../constants.js';
 
 export class Board {
   constructor() {
@@ -49,7 +49,7 @@ export class Board {
           const gridX = piece.x + x;
           const gridY = piece.y + y;
           if (gridY >= 0) {
-            this.grid[gridY][gridX] = value;
+            this.grid[gridY][gridX] = piece.type;
           }
         }
       });

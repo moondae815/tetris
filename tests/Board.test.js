@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { Board } from '../src/models/Board';
-import { Tetromino } from '../src/models/Tetromino';
-import { ROWS, COLS } from '../src/constants';
+import { Board } from '../src/models/Board.js';
+import { Tetromino } from '../src/models/Tetromino.js';
+import { ROWS, COLS } from '../src/constants.js';
 
 describe('Board', () => {
   let board;
@@ -47,7 +47,7 @@ describe('Board', () => {
 
     it('should return false if piece hits existing blocks', () => {
       // Manually set a block in the grid
-      board.grid[5][5] = 1;
+      board.grid[5][5] = 'I';
       
       const piece = new Tetromino('O'); // 2x2 block
       piece.x = 4;
@@ -59,16 +59,16 @@ describe('Board', () => {
   });
 
   describe('lock', () => {
-    it('should lock a piece into the grid', () => {
+    it('should lock a piece into the grid with its type', () => {
       const piece = new Tetromino('O');
       piece.x = 0;
       piece.y = 0;
       board.lock(piece);
       
-      expect(board.grid[0][0]).toBe(1);
-      expect(board.grid[0][1]).toBe(1);
-      expect(board.grid[1][0]).toBe(1);
-      expect(board.grid[1][1]).toBe(1);
+      expect(board.grid[0][0]).toBe('O');
+      expect(board.grid[0][1]).toBe('O');
+      expect(board.grid[1][0]).toBe('O');
+      expect(board.grid[1][1]).toBe('O');
     });
   });
 
@@ -76,19 +76,35 @@ describe('Board', () => {
     it('should clear full lines and shift others down', () => {
       // Fill the bottom row
       for (let x = 0; x < COLS; x++) {
-        board.grid[ROWS - 1][x] = 1;
+        board.grid[ROWS - 1][x] = 'I';
       }
       // Add a block in the row above
-      board.grid[ROWS - 2][5] = 1;
+      board.grid[ROWS - 2][5] = 'I';
 
       const cleared = board.clearLines();
       
       expect(cleared).toBe(1);
       // Bottom row should now be what was row ROWS-2
-      expect(board.grid[ROWS - 1][5]).toBe(1);
-      expect(board.grid[ROWS - 1].every((cell, x) => x === 5 ? cell === 1 : cell === 0)).toBe(true);
+      expect(board.grid[ROWS - 1][5]).toBe('I');
+      expect(board.grid[ROWS - 1].every((cell, x) => x === 5 ? cell === 'I' : cell === 0)).toBe(true);
       // Top row should be empty
       expect(board.grid[0].every(cell => cell === 0)).toBe(true);
+    });
+
+    it('should clear multiple lines', () => {
+      // Fill bottom two rows
+      for (let x = 0; x < COLS; x++) {
+        board.grid[ROWS - 1][x] = 'I';
+        board.grid[ROWS - 2][x] = 'I';
+      }
+      board.grid[ROWS - 3][5] = 'I';
+
+      const cleared = board.clearLines();
+
+      expect(cleared).toBe(2);
+      expect(board.grid[ROWS - 1][5]).toBe('I');
+      expect(board.grid[ROWS - 1].every((cell, x) => x === 5 ? cell === 'I' : cell === 0)).toBe(true);
+      expect(board.grid[ROWS - 2].every(cell => cell === 0)).toBe(true);
     });
   });
 
