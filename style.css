@@ -1,0 +1,60 @@
+body {
+    background-color: #202028;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game-container {
+    display: flex;
+    gap: 20px;
+    background-color: #000;
+    padding: 20px;
+    border: 4px solid #fff;
+}
+
+.game-board {
+    border: 2px solid #fff;
+    background-color: #000;
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 150px;
+}
+
+.score-board h2, .next-piece h2 {
+    font-size: 18px;
+    margin: 10px 0 5px 0;
+}
+
+.score-board div {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.next-piece canvas {
+    border: 2px solid #fff;
+    background-color: #000;
+}
+
+.play-button {
+    padding: 10px;
+    font-size: 20px;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+.play-button:hover {
+    background-color: #ccc;
+}

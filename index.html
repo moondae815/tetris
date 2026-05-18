@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="board" class="game-board"></canvas>
+        <div class="side-panel">
+            <div class="score-board">
+                <h2>SCORE</h2>
+                <div id="score">0</div>
+                <h2>LINES</h2>
+                <div id="lines">0</div>
+                <h2>LEVEL</h2>
+                <div id="level">0</div>
+            </div>
+            <div class="next-piece">
+                <h2>NEXT</h2>
+                <canvas id="next"></canvas>
+            </div>
+            <button id="play-button" class="play-button">Play</button>
+        </div>
+    </div>
+    <script type="module" src="src/index.js"></script>
+</body>
+</html>
