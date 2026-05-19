@@ -1,6 +1,8 @@
 export const COLS = 10;
 export const ROWS = 20;
 export const BLOCK_SIZE = 30;
+export const NEXT_COLS = 4;
+export const NEXT_ROWS = 4;
 
 export const COLORS = {
   I: '#00f0f0',

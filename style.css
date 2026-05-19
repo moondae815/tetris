@@ -25,8 +25,9 @@ body {
 .side-panel {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     width: 150px;
+    gap: 10px;
 }
 
 .score-board h2, .next-piece h2 {
@@ -42,6 +43,7 @@ body {
 .next-piece canvas {
     border: 2px solid #fff;
     background-color: #000;
+    display: block;
 }
 
 .play-button {
