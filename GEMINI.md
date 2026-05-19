@@ -36,6 +36,8 @@
 - **단위 테스트**: `tests/` 디렉토리에 각 모듈별 단위 테스트(`*.test.js`)를 유지합니다. Vitest를 사용하여 실행합니다.
 - **Mocking**: Canvas API 등 브라우저 의존적인 API는 테스트 시 적절히 Mocking하여 테스트의 독립성을 유지합니다.
 
-### 상태 관리
-- 게임 상태는 `Game` 클래스에서 중앙 집중적으로 관리하며, `requestAnimationFrame` 루프를 통해 업데이트됩니다.
+### 상태 관리 및 UI 연동
+- 게임 상태(점수, 줄, 레벨 등)는 `Game` 클래스에서 중앙 집중적으로 관리하며, `requestAnimationFrame` 루프를 통해 업데이트됩니다.
+- **Observer Pattern**: `Game` 클래스는 `onStateChange` 콜백을 통해 UI 계층에 상태 변화를 알립니다. `main.js`에서는 이 콜백을 사용하여 DOM 요소를 업데이트함으로써 로직과 UI의 결합도를 낮춥니다.
+- **Dual Canvas Rendering**: `Renderer` 클래스는 메인 보드와 NEXT 미리보기 캔버스를 동시에 관리하며, 각 목적에 맞는 드로잉 컨텍스트를 사용합니다.
 - 입력 처리는 `main.js`의 이벤트 리스너에서 담당하여 `Game` 인스턴스의 메서드를 호출합니다.
