@@ -7,8 +7,12 @@ const canvas = document.getElementById('board');
 canvas.width = COLS * BLOCK_SIZE;
 canvas.height = ROWS * BLOCK_SIZE;
 
+const nextCanvas = document.getElementById('next');
+nextCanvas.width = 4 * BLOCK_SIZE;
+nextCanvas.height = 4 * BLOCK_SIZE;
+
 const board = new Board();
-const renderer = new Renderer(canvas);
+const renderer = new Renderer(canvas, nextCanvas);
 const game = new Game(renderer, board);
 
 const playButton = document.getElementById('play-button');

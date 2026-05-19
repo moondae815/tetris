@@ -10,18 +10,26 @@ describe('Game', () => {
   let canvas;
 
   beforeEach(() => {
-    // Mock canvas
-    canvas = {
-      getContext: vi.fn(() => ({
-        fillRect: vi.fn(),
-        clearRect: vi.fn(),
-        strokeRect: vi.fn(),
-      })),
+    // Mock canvases
+    const mockCtx = {
+      fillRect: vi.fn(),
+      clearRect: vi.fn(),
+      strokeRect: vi.fn(),
+    };
+    
+    const boardCanvas = {
+      getContext: vi.fn(() => mockCtx),
       width: 200,
       height: 400,
     };
+
+    const nextCanvas = {
+      getContext: vi.fn(() => mockCtx),
+      width: 100,
+      height: 100,
+    };
     
-    renderer = new Renderer(canvas);
+    renderer = new Renderer(boardCanvas, nextCanvas);
     board = new Board();
     game = new Game(renderer, board);
     
