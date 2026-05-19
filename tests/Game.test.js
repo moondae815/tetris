@@ -49,6 +49,63 @@ describe('Game', () => {
     expect(game.isPaused).toBe(false);
     expect(game.isGameOver).toBe(false);
     expect(game.animationId).toBeNull();
+    expect(game.score).toBe(0);
+    expect(game.lines).toBe(0);
+    expect(game.level).toBe(0);
+  });
+
+  it('should update score and lines when lines are cleared', () => {
+    game.spawn();
+    // Mock board.clearLines to return 1
+    vi.spyOn(board, 'clearLines').mockReturnValue(1);
+    
+    game.lock();
+    
+    expect(game.lines).toBe(1);
+    expect(game.score).toBe(100); // 100 * (0 + 1)
+  });
+
+  it('should increase level and speed every 10 lines', () => {
+    game.spawn();
+    const clearLinesSpy = vi.spyOn(board, 'clearLines');
+    
+    // Clear 4 lines twice (total 8)
+    clearLinesSpy.mockReturnValue(4);
+    game.lock();
+    game.lock();
+    expect(game.level).toBe(0);
+    expect(game.lines).toBe(8);
+
+    // Clear 4 more lines (total 12)
+    game.lock();
+    expect(game.level).toBe(1);
+    expect(game.lines).toBe(12);
+    expect(game.dropInterval).toBe(900); // 1000 - (1 * 100)
+  });
+
+  it('should calculate points based on level', () => {
+    game.level = 1;
+    expect(game.calculatePoints(1)).toBe(200); // 100 * (1 + 1)
+    expect(game.calculatePoints(4)).toBe(1600); // 800 * (1 + 1)
+  });
+
+  it('should call onStateChange when state updates', () => {
+    const callback = vi.fn();
+    game.onStateChange = callback;
+    
+    game.updateState(1);
+    
+    expect(callback).toHaveBeenCalledWith({
+      score: 100,
+      lines: 1,
+      level: 0
+    });
+  });
+
+  it('should call drawNextPiece on spawn', () => {
+    const spy = vi.spyOn(renderer, 'drawNextPiece');
+    game.spawn();
+    expect(spy).toHaveBeenCalled();
   });
 
   it('should spawn a piece and start loop on start()', () => {
