@@ -32,24 +32,26 @@ export class Renderer {
     });
   }
 
-  drawBlock(x, y, type) {
+  renderBlock(ctx, x, y, type) {
     const color = COLORS[type];
-    this.boardCtx.fillStyle = color;
-    this.boardCtx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+    ctx.fillStyle = color;
+    ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
     
-    // Simple box-drawing logic for blocks (border)
-    this.boardCtx.strokeStyle = '#ffffff';
-    this.boardCtx.lineWidth = 1;
-    this.boardCtx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
     
-    // Inner bevel effect (optional but nice)
-    this.boardCtx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-    this.boardCtx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, 2); // Top
-    this.boardCtx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, 2, BLOCK_SIZE); // Left
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+    ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, 2);
+    ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, 2, BLOCK_SIZE);
     
-    this.boardCtx.fillStyle = 'rgba(0, 0, 0, 0.3)';
-    this.boardCtx.fillRect(x * BLOCK_SIZE, (y + 1) * BLOCK_SIZE - 2, BLOCK_SIZE, 2); // Bottom
-    this.boardCtx.fillRect((x + 1) * BLOCK_SIZE - 2, y * BLOCK_SIZE, 2, BLOCK_SIZE); // Right
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+    ctx.fillRect(x * BLOCK_SIZE, (y + 1) * BLOCK_SIZE - 2, BLOCK_SIZE, 2);
+    ctx.fillRect((x + 1) * BLOCK_SIZE - 2, y * BLOCK_SIZE, 2, BLOCK_SIZE);
+  }
+
+  drawBlock(x, y, type) {
+    this.renderBlock(this.boardCtx, x, y, type);
   }
 
   drawNextPiece(piece) {
@@ -69,21 +71,6 @@ export class Renderer {
   }
 
   drawNextBlock(x, y, type) {
-    const color = COLORS[type];
-    this.nextCtx.fillStyle = color;
-    this.nextCtx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-    
-    this.nextCtx.strokeStyle = '#ffffff';
-    this.nextCtx.lineWidth = 1;
-    this.nextCtx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-
-    // Inner bevel effect for next piece as well for consistency
-    this.nextCtx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-    this.nextCtx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, 2);
-    this.nextCtx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, 2, BLOCK_SIZE);
-    
-    this.nextCtx.fillStyle = 'rgba(0, 0, 0, 0.3)';
-    this.nextCtx.fillRect(x * BLOCK_SIZE, (y + 1) * BLOCK_SIZE - 2, BLOCK_SIZE, 2);
-    this.nextCtx.fillRect((x + 1) * BLOCK_SIZE - 2, y * BLOCK_SIZE, 2, BLOCK_SIZE);
+    this.renderBlock(this.nextCtx, x, y, type);
   }
 }
